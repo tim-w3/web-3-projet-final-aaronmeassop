@@ -1,0 +1,48 @@
+// CLES 
+
+// TEMPLATE : template_4numjtp
+// SERVICE : service_tv09to6
+// COMPTE PUBLIQUE : -FdNk3IsMCLUcWr7y
+
+import emailjs from "@emailjs/browser"
+
+const formulaire = document.querySelector("#formulaire-contact")
+
+if (formulaire) {
+  // Initialisation
+  emailjs.init({ publicKey: "-FdNk3IsMCLUcWr7y" })
+
+  const SERVICE_ID = "service_tv09to6"
+  const TEMPLATE_ID = "template_4numjtp"
+
+  const bouton = formulaire.querySelector("button[type='submit']")
+  const retour = document.querySelector("#retour-envoi")
+
+  formulaire.addEventListener("submit", (event) => {
+    event.preventDefault() // évite le rechargement de la page
+    bouton.disabled = true // évite les envois en double
+
+    const templateParams = {
+      mon_sujet: formulaire.sujet.value,     // <input name="sujet">
+      mon_message: formulaire.message.value, // <textarea name="message">
+      email: formulaire.courriel.value,      // <input name="courriel">
+    }
+
+    emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams)
+      .then(() => {
+        // ✅ Succès
+        retour.className = "alert alert-success"
+        retour.textContent = "Merci ! Votre message a bien été envoyé."
+        formulaire.reset()
+        // + son, animation 🤷
+      })
+      .catch(() => {
+        // ❌ Erreur
+        retour.className = "alert alert-error"
+        retour.textContent = "Oups ! L'envoi a échoué. Veuillez réessayer plus tard."
+      })
+      .finally(() => {
+        bouton.disabled = false
+      })
+  })
+}
