@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surf Rythme - Jeu</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body class="grid min-h-dvh grid-rows-[auto_1fr_auto]">
+
+    <!-- ======= HEADER ======= -->
+    <header class="header navbar flex flex-wrap justify-between gap-2 px-4">
+
+        <!-- LOGO -->
+        <a href="./index.html" class="header__logo flex-1">
+            <img src="./src/assets/images/logo.webp" alt="Surf Rythme">
+        </a>
+
+        <!-- NAVIGATION -->
+        <nav class="header__nav flex flex-wrap gap-2">
+            <a href="./index.html" class="btn btn-primary">Accueil</a>
+            <a href="./jeu.html" class="btn btn-accent">Jeu</a>
+            <a href="./contact.html" class="btn btn-primary">Contact</a>
+        </nav>
+
+        <!-- BOUTON -->
+        <div class="header__actions flex flex-1 items-center justify-end gap-2">
+            <button class="bouton_muet btn"><span class="text-xl"><span class="icon-volume-2"></span></span></button>
+
+            <!-- LOGO THEME -->
+            <div class="flex items-center gap-2">
+                <span class="text-xl"><span class="icon-moon"></span></span>
+                <input type="checkbox" value="themeJour" class="toggle theme-controller">
+                <span class="text-xl"><span class="icon-sun"></span></span>
+            </div>
+        </div>
+
+        <!-- AUDIO -->
+        <audio class="musique" loop src="./src/assets/audios/musique.mp3" autoplay></audio>
+        <audio class="son-clic" src="./src/assets/audios/son.mp3"></audio>
+
+    </header>
+
+    <!-- ======= MAIN ======= -->
+    <main class="page">
+
+        <!-- CONCEPT  -->
+        <section class="concept flex flex-col items-center gap-6 px-4 py-16 text-center">
+            <h1 class="concept__titre text-3xl font-bold text-cyan-500">CONCEPT</h1>
+            <p class="concept__desc">Les chansons du monde ont perdu des parties de leurs instrumentales. Le
+                protagoniste doit rejouer ces instruments pour restaurer le rythme.</p>
+        </section>
+
+        <!-- PARCOURS -->
+        <section class="parcours flex flex-col items-center gap-6 px-4 py-16 text-center">
+            <h2 class="parcours__titre text-3xl font-bold text-cyan-500">LE PARCOURS</h2>
+
+            <h2 class="parcours__section font-bold text-lg">MENU TITRE</h2>
+            <p class="parcours__desc">Choisir de rentrer dans le jeu, voir les instructions, voir les crédits ou
+                quitter.</p>
+            <img class="border-4 border-cyan-500" src="./src/assets/images/menu.webp" alt="Menu titre">
+            <!-- Figma Arrow puis svgomg.net pour le nettoyer puis importer en vs code, reouvrir comme texte -->
+            <div class="fleche1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="45" height="85" fill="none">
+                    <path class="trace1" stroke="#38c5d5" stroke-width="3"
+                        d="M25.092 3a3 3 0 1 0-6 0h6m-3 0h-3v79h6V3zM19.97 84.121a3 3 0 0 0 4.242 0L43.305 65.03a3 3 0 1 0-4.243-4.242l-16.97 16.97-16.97-16.97a3 3 0 1 0-4.243 4.242z" />
+                </svg>
+            </div>
+
+            <h2 class="parcours__section font-bold text-lg">SÉLECTION DE CHANSON</h2>
+            <p class="parcours__desc">Choisir une chanson.</p>
+            <img class="border-4 border-cyan-500" src="./src/assets/images/selection.webp" alt="Sélection de chanson">
+            <div class="fleche2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="45" height="85" fill="none">
+                    <path class="trace2" stroke="#38c5d5" stroke-width="3"
+                        d="M25.092 3a3 3 0 1 0-6 0h6m-3 0h-3v79h6V3zM19.97 84.121a3 3 0 0 0 4.242 0L43.305 65.03a3 3 0 1 0-4.243-4.242l-16.97 16.97-16.97-16.97a3 3 0 1 0-4.243 4.242z" />
+                </svg>
+            </div>
+
+            <h2 class="parcours__section font-bold text-lg">NIVEAU</h2>
+            <p class="parcours__desc">Cueillir les notes au rythme de la chanson.</p>
+            <img class="border-4 border-cyan-500" src="./src/assets/images/niveau.webp" alt="Niveau en cours">
+            <div class="fleche3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="45" height="85" fill="none">
+                    <path class="trace3" stroke="#38c5d5" stroke-width="3"
+                        d="M25.092 3a3 3 0 1 0-6 0h6m-3 0h-3v79h6V3zM19.97 84.121a3 3 0 0 0 4.242 0L43.305 65.03a3 3 0 1 0-4.243-4.242l-16.97 16.97-16.97-16.97a3 3 0 1 0-4.243 4.242z" />
+                </svg>
+            </div>
+
+            <h2 class="parcours__section font-bold text-lg">RÉSULTATS</h2>
+            <p class="parcours__desc">Voir ses notes frappées et manquées.</p>
+            <img class="border-4 border-cyan-500" src="./src/assets/images/resultats.webp" alt="Écran des résultats">
+        </section>
+
+        <!-- CONTROLES -->
+        <section class="controles flex flex-col items-center gap-6 px-4 py-16 text-center">
+            <h2 class="controles__titre text-3xl font-bold text-cyan-500">CONTRÔLES</h2>
+            <p class="controles__liste flex items-center justify-center gap-2">
+                <!-- https://daisyui.com/components/kbd/?lang=en -->
+                <kbd class="kbd">A</kbd>
+                <kbd class="kbd">D</kbd>
+                Mouvement
+            </p>
+            <p class="controles__liste flex items-center justify-center gap-2">
+                <kbd class="kbd">Échap.</kbd>
+                Pause
+            </p>
+        </section>
+
+        <!-- TOUCHE SUPPLEMENTAIRE (PHOTOSWIPE) -->
+        <section class="galerie flex flex-col items-center gap-6 px-4 py-16 text-center">
+            <h2 class="galerie__titre text-3xl font-bold text-cyan-500">GALERIE</h2>
+
+            <div class="galerie__grille grid grid-cols-2 gap-4">
+
+                <!-- Image 1 -->
+                <a href="./captures/capture1.webp" data-pswp-width="1920" data-pswp-height="1080">
+                    <img class="galerie__image rounded-lg aspect-16/9 object-cover border-4 border-cyan-500"
+                        src="./src/assets/images/thumbnail1.webp" alt="..." loading="lazy">
+                </a>
+
+                <!-- Image 2 -->
+                <a href="./captures/capture2.webp" data-pswp-width="1920" data-pswp-height="1080">
+                    <img class="galerie__image rounded-lg aspect-16/9 object-cover border-4 border-cyan-500"
+                        src="./src/assets/images/thumbnail2.webp" alt="..." loading="lazy">
+                </a>
+
+                <!-- Image 3 -->
+                <a href="./captures/capture3.webp" data-pswp-width="1920" data-pswp-height="1080">
+                    <img class="galerie__image rounded-lg aspect-16/9 object-cover border-4 border-cyan-500"
+                        src="./src/assets/images/thumbnail3.webp" alt="..." loading="lazy">
+                </a>
+
+                <!-- Image 4 -->
+                <a href="./captures/capture4.webp" data-pswp-width="1920" data-pswp-height="1080">
+                    <img class="galerie__image rounded-lg aspect-16/9 object-cover border-4 border-cyan-500"
+                        src="./src/assets/images/thumbnail4.webp" alt="..." loading="lazy">
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ======= FOOTER ======= -->
+    <footer class="footer flex flex-col items-center gap-1 p-6 text-center text-sm">
+        <p class="footer__texte">Projet étudiant réalisé par Aaron Siveesna Meas-Sop.</p>
+        <p class="footer__texte">Techniques d'intégration multimédia, Collège Montmorency.</p>
+        <p class="footer__texte">Non affilié aux titulaires des droits.</p>
+    </footer>
+
+    <script type="module" src="./src/main.js"></script>
+</body>
+
+</html>
